@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: vasu-ai-studio
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid plan; see README for the free-plan option
+    healthCheckPath: /healthz
+    disk:
+      name: vasu-media
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: AI_MODE
+        value: demo
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vasu-db
+          property: connectionString
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: AZURE_SPEECH_KEY
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: vasu-db
+    plan: free
+    databaseName: vasu
