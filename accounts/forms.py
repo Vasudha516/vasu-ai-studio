@@ -18,6 +18,19 @@ class SignupForm(UserCreationForm):
         model = User
         fields = ("username", "email")
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].help_text = "4 to 30 characters. Letters, numbers and @ . + - _ only. No spaces."
+        self.fields["username"].widget.attrs.update({"maxlength": "30", "minlength": "4", "autocomplete": "username"})
+
+    def clean_username(self):
+        username = self.cleaned_data["username"].strip()
+        if len(username) < 4:
+            raise forms.ValidationError("Username must be at least 4 characters.")
+        if len(username) > 30:
+            raise forms.ValidationError("Username must be 30 characters or fewer.")
+        return username
+
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
         if User.objects.filter(email__iexact=email).exists():
