@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Photo to Video · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Photo to Video</h1><p>Upload one or more photos, pick a style, review the prompt, then generate.</p></div>
+<div class="two-col">
+<form class="card" data-job-endpoint="/api/jobs/photo-video/">
+  <div class="field"><span class="label">1. Your photos (JPG / PNG)</span>
+    <div class="uploader" data-endpoint="/api/upload-image/" data-target="asset_ids[]" data-multiple="true" data-kind="image">
+      <label class="drop"><b>Tap to choose photos</b><br><span class="small">Up to {{ 10 }} photos</span><input type="file" accept="image/jpeg,image/png" multiple></label>
+      <label class="check"><input type="checkbox" name="consent"> <span>I own these photos or have permission from the people in them.</span></label>
+      <div class="previews"></div>
+    </div></div>
+  <div class="field"><label>2. Style template (optional)</label>
+    <select data-fill-prompt><option value="">Choose a style…</option>
+      {% for t in templates %}<option value="{{ t.pk }}" data-prompt="{{ t.prompt }}" data-aspect="{{ t.default_aspect }}" {% if chosen and chosen.pk == t.pk %}selected{% endif %}>{{ t.category.name|default:"General" }} · {{ t.title }}</option>{% endfor %}
+    </select></div>
+  <div class="field"><label>3. Animation prompt (edit freely)</label>
+    <textarea name="prompt" maxlength="800" placeholder="e.g. slow camera push-in, warm light, keep the face unchanged">{% if chosen %}{{ chosen.prompt }}{% endif %}</textarea>
+    <button type="button" class="btn btn-sm" data-analyze style="margin-top:.5rem">✨ Suggest styles from my photo</button>
+    <div id="suggestions" style="margin-top:.6rem"></div></div>
+  <div class="field"><label>Shape</label><select name="aspect"><option value="9:16">9:16 Vertical (Reels)</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option></select></div>
+  <button class="btn btn-primary btn-block" type="submit">Generate video</button>
+  <p class="small muted" style="margin-top:.6rem">{% if ai_is_real %}Real AI video providers charge per video.{% else %}DEMO mode: you get a simulated clip made from your photo, labelled DEMO.{% endif %} AI photo analysis never guesses identity or personal traits.</p>
+</form>
+<div>{% include "partials/genbox.html" %}</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>window.PRELOAD = {{ preload|safe }};</script>{% endblock %}

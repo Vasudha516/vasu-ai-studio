@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}VASU AI STUDIO · AI video creation{% endblock %}
+{% block public %}
+<section class="hero">
+  <span class="badge">AI video platform</span>
+  <h1>Create <span class="grad">stunning AI videos</span><br>from photos and ideas</h1>
+  <p>VASU AI STUDIO makes trending videos from your photos and professional Telugu / English promotional videos for insurance agents.</p>
+  <div class="row" style="justify-content:center"><a class="btn btn-primary" href="{% url 'signup' %}">Start free</a><a class="btn" href="{% url 'login' %}">Log in</a></div>
+</section>
+<section class="grid g3" style="margin:1rem 0 2rem">
+  <div class="card"><h3>Personal studio</h3><p class="muted">Photo to video, text to video, trending styles, AI images and talking photos.</p></div>
+  <div class="card"><h3>LIC Business Studio</h3><p class="muted">Script, scenes, Telugu or English voiceover, subtitles, logo and a final MP4.</p></div>
+  <div class="card"><h3>Honest by design</h3><p class="muted">Demo results are always labelled DEMO. Real AI mode needs provider credits and is never faked.</p></div>
+</section>
+{% if samples %}
+<h2>Sample DEMO clips</h2>
+<div class="grid g3">
+  {% load static %}{% for s in samples %}
+  <div class="card"><div class="player"><video controls playsinline preload="metadata" src="{% static s.path %}"></video></div>
+    <p class="small muted" style="margin:.6rem 0 0">{{ s.name }} · <a href="{% static s.path %}" download>Download</a></p></div>
+  {% endfor %}
+</div>{% endif %}
+{% endblock %}

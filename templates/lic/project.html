@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} · LIC Studio{% endblock %}
+{% block content %}
+<div id="lic" data-pid="{{ project.pk }}">
+<div class="page-head"><h1>{{ project.title }}</h1><p><a href="{% url 'lic_list' %}">← All projects</a> · <span class="badge {% if ai_is_real %}ok{% else %}demo{% endif %}">{{ ai_mode }}</span></p></div>
+<div class="notice warn">Independent tool, not affiliated with LIC. Scenes marked <strong>Needs review</strong> contain numbers, plan names, returns or guarantees that are not in your approved text. Check them before publishing. {% if not ai_is_real %}DEMO mode: scene clips are simulated from your photo; voices are placeholder beeps.{% else %}Real clips cost credits. Face consistency is attempted using your photo as a reference but is not guaranteed.{% endif %}</div>
+
+<section class="card" style="margin-bottom:1rem"><h2><span class="step-num">1</span>Agent photo</h2>
+  <img id="photo-preview" alt="Agent photo" style="display:none;max-width:140px;border-radius:14px;margin-bottom:.6rem">
+  <label class="check"><input type="checkbox" id="consent-photo"> <span>This is my own photo, or I have permission to use it.</span></label>
+  <input type="file" id="up-photo" accept="image/jpeg,image/png" style="margin-top:.5rem"></section>
+
+<section class="card" style="margin-bottom:1rem"><h2><span class="step-num">2</span>Logo / approved brand assets</h2>
+  <img id="logo-preview" alt="Logo" style="display:none;max-width:140px;margin-bottom:.6rem;background:#fff;border-radius:8px;padding:6px">
+  <label class="check"><input type="checkbox" id="consent-logo"> <span>I am authorised to use this logo or brand asset.</span></label>
+  <input type="file" id="up-logo" accept="image/jpeg,image/png" style="margin-top:.5rem"></section>
+
+<section class="card" style="margin-bottom:1rem"><h2><span class="step-num">3</span>Topic and details</h2>
+  <div class="field"><label>Project name</label><input type="text" id="f-title" maxlength="140"></div>
+  <div class="row"><div class="field" style="flex:1"><label>Category</label><select id="f-category">{% for v, l in categories %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+  <div class="field" style="flex:1"><label>Language</label><select id="f-language"><option value="te">Telugu</option><option value="en">English</option></select></div></div>
+  <div class="row"><div class="field" style="flex:1"><label>Shape</label><select id="f-aspect"><option value="9:16">9:16 Vertical</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option></select></div>
+  <div class="field" style="flex:1"><label>Length</label><select id="f-duration_seconds">{% for v, l in lengths %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div></div>
+  <div class="field"><label>Topic</label><textarea id="f-topic" maxlength="4000"></textarea></div>
+  <div class="field"><label>Approved facts (the AI may only use these)</label><textarea id="f-source_material" maxlength="8000" placeholder="Paste text from your approved LIC material"></textarea></div>
+  <div class="row"><div class="field" style="flex:1"><label>Audience</label><input type="text" id="f-audience"></div><div class="field" style="flex:1"><label>Tone</label><input type="text" id="f-tone"></div></div>
+  <div class="row"><div class="field" style="flex:1"><label>Agent name</label><input type="text" id="f-agent_name"></div><div class="field" style="flex:1"><label>Phone</label><input type="text" id="f-phone"></div></div>
+  <div class="field"><label>Call to action</label><input type="text" id="f-cta" placeholder="Call me for a free consultation"></div>
+  <div class="field"><label>Intro title</label><input type="text" id="f-intro_text"></div>
+  <div class="field"><label>Disclaimer shown at the end</label><input type="text" id="f-disclaimer"></div>
+  <div class="row"><div class="field" style="flex:1"><label>Voice</label><select id="f-voice_gender">{% for v, l in genders %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+  <div class="field" style="flex:1"><label>Voice speed</label><input type="number" id="f-voice_speed" min="0.6" max="1.5" step="0.05"></div>
+  <div class="field" style="flex:1"><label>Transition</label><select id="f-transition">{% for v, l in transitions %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div></div>
+  <label class="check"><input type="checkbox" id="f-subtitles"> <span>Add subtitles</span></label>
+  <div class="field" style="margin-top:.8rem"><label>Background music (optional)</label>
+    <label class="check"><input type="checkbox" id="consent-music"> <span>I have the rights to use this audio.</span></label>
+    <input type="file" id="up-music" accept=".mp3,.wav,.m4a,audio/*" style="margin-top:.4rem"><span id="music-name" class="small muted"></span></div>
+  <button class="btn" id="btn-save" type="button">Save details</button></section>
+
+<section class="card" style="margin-bottom:1rem"><h2><span class="step-num">4</span>Write the script</h2>
+  <button class="btn btn-primary" id="btn-script" type="button">Generate script with AI</button> <span id="script-status" class="small muted"></span></section>
+
+<section style="margin-bottom:1rem"><h2><span class="step-num">5</span>Edit scenes, then generate clips and voices</h2>
+  <p id="scenes-empty" class="muted">No scenes yet. Generate a script first.</p>
+  <div id="scenes"></div>
+  <div class="row"><button class="btn" id="btn-save-scenes" type="button">Save scenes</button><button class="btn" id="btn-add-scene" type="button">+ Add scene</button><button class="btn btn-primary" id="btn-all" type="button">Generate all missing videos and voices</button></div></section>
+
+<section class="card"><h2><span class="step-num">6</span>Merge and download</h2>
+  <button class="btn btn-primary" id="btn-merge" type="button">Merge into final video</button> <span id="merge-status" class="small muted"></span>
+  <div id="final" style="margin-top:1rem"></div></section>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/lic.js' %}"></script>{% endblock %}

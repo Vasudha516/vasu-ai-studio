@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Hello, {{ user.first_name|default:user.username }} 👋</h1><p>What would you like to create today?</p></div>
+<div class="grid stats" style="margin-bottom:1.4rem">
+  <div class="card stat"><b>{{ stats.videos }}</b><span class="muted small">Videos</span></div>
+  <div class="card stat"><b>{{ stats.images }}</b><span class="muted small">Images</span></div>
+  <div class="card stat"><b>{{ stats.scripts }}</b><span class="muted small">Scripts</span></div>
+  <div class="card stat"><b>{{ stats.audio }}</b><span class="muted small">Voiceovers</span></div>
+</div>
+<div class="grid g3">
+  {% for title, desc, url, icon in tools %}
+  <a class="card hover tool" href="{% url url %}"><span class="ico"><svg class="icon"><use href="#i-{{ icon }}"/></svg></span><div><h3>{{ title }}</h3><p>{{ desc }}</p></div></a>
+  {% endfor %}
+</div>
+{% if recent %}<h2 style="margin-top:1.8rem">Recent creations</h2>
+<div class="grid g4">{% for a in recent %}
+  <div class="card asset"><div class="thumb">{% if a.kind == "video" %}<video src="{{ a.url }}" preload="metadata" muted playsinline></video>{% elif a.kind == "image" %}<img src="{{ a.url }}" alt="">{% endif %}</div>
+  <p class="small" style="margin:.5rem 0 0">{{ a.title|default:a.kind|truncatechars:30 }} {% if a.is_demo %}<span class="badge demo">DEMO</span>{% endif %}</p></div>{% endfor %}
+</div>{% endif %}
+{% if featured %}<h2 style="margin-top:1.8rem">Featured styles</h2>
+<div class="row">{% for t in featured %}<a class="chip" href="{% url 'photo_to_video' %}?template={{ t.pk }}">{{ t.title }}</a>{% endfor %}</div>{% endif %}
+{% endblock %}

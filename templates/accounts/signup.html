@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sign up · VASU AI STUDIO{% endblock %}
+{% block public %}
+<div class="card auth-card">
+  <h1>Create your account</h1><p class="muted">Free to start. Demo mode needs no payment.</p>
+  <form method="post">{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-primary btn-block" type="submit">Sign up</button>
+  </form>
+  <p class="small" style="margin-top:1rem">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

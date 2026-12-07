@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Video Editor · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Video Editor</h1><p>Arrange your clips, add voice, music, subtitles, intro and outro, then export an MP4.</p></div>
+<div class="two-col">
+<div>
+<div class="card"><h2>1. Your clips</h2>
+  {% for v in videos %}<div class="row" style="margin-bottom:.5rem"><div class="thumb" style="width:48px;aspect-ratio:9/16"><video src="{{ v.url }}" preload="metadata" muted></video></div><span style="flex:1">{{ v.title|default:"Video"|truncatechars:34 }}{% if v.is_demo %} <span class="badge demo">DEMO</span>{% endif %}</span><button type="button" class="btn btn-sm" data-add-clip="{{ v.pk }}" data-title="{{ v.title|default:'Video'|truncatechars:34 }}">Add</button></div>
+  {% empty %}<p class="muted">No videos yet. Create some in Photo to Video first.</p>{% endfor %}</div>
+<form class="card" style="margin-top:1rem" data-job-endpoint="/api/jobs/editor-export/" data-collect="editor">
+  <h2>2. Timeline</h2><p id="timeline-empty" class="muted small">Add clips above. Use the arrows to reorder and ✕ to delete a scene. To replace a scene, remove it and add another.</p>
+  <ul id="timeline" class="timeline"></ul>
+  <h2 style="margin-top:1rem">3. Finish</h2>
+  <div class="row"><div class="field" style="flex:1"><label>Shape</label><select name="aspect"><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select></div>
+  <div class="field" style="flex:1"><label>Transition</label><select name="transition"><option value="fade">Fade</option><option value="none">None</option></select></div></div>
+  <div class="field"><label>Voiceover</label><select name="voice_asset_id"><option value="">None</option>{% for a in voices %}<option value="{{ a.pk }}">{{ a.title|truncatechars:40 }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Background music</label><select name="music_asset_id"><option value="">None</option>{% for a in musics %}<option value="{{ a.pk }}">{{ a.title|truncatechars:40 }}</option>{% endfor %}</select>
+    <label class="check" style="margin-top:.4rem"><input type="checkbox" id="music-consent"> <span>I have the rights to upload this audio.</span></label>
+    <input type="file" id="music-upload" accept=".mp3,.wav,.m4a,audio/*" style="margin-top:.4rem"></div>
+  <div class="field"><label>Intro title</label><input type="text" name="intro_text" maxlength="140"></div>
+  <div class="field"><label>Outro text</label><input type="text" name="outro_text" maxlength="140"></div>
+  <div class="field"><label>Subtitle language</label><select name="language"><option value="en">English</option><option value="te">Telugu</option></select></div>
+  <div class="field"><label>Title</label><input type="text" name="title" maxlength="100" value="My edited video"></div>
+  <button class="btn btn-primary btn-block" type="submit">Export MP4</button>
+</form></div>
+<div>{% include "partials/genbox.html" %}</div>
+</div>
+{% endblock %}

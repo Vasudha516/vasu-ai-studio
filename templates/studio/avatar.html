@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Talking Photo · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Talking Photo</h1><p>Make a portrait speak your script.</p></div>
+<div class="notice warn">Only use a portrait and voice of someone who has given you permission. Impersonation is not allowed.</div>
+<div class="two-col">
+<form class="card" data-job-endpoint="/api/jobs/avatar/" data-collect="avatar">
+  <div class="field"><span class="label">Portrait</span>
+    <div class="uploader" data-endpoint="/api/upload-image/" data-target="asset_id" data-kind="image">
+      <label class="drop"><b>Tap to choose a portrait</b><input type="file" accept="image/jpeg,image/png"></label>
+      <label class="check"><input type="checkbox" name="consent"> <span>I own this photo or have permission to use it.</span></label>
+      <div class="previews"></div></div></div>
+  <div class="field"><label>Script</label><textarea name="script" maxlength="1500" required></textarea></div>
+  <div class="row"><div class="field" style="flex:1"><label>Language</label><select name="language"><option value="en">English</option><option value="te">Telugu</option></select></div>
+  <div class="field" style="flex:1"><label>Voice</label><select name="gender"><option value="female">Female</option><option value="male">Male</option></select></div></div>
+  <div class="field"><label class="check"><input type="checkbox" name="authorization"> <span>The person in the photo has authorised realistic use of their face and of the synthetic voice.</span></label></div>
+  <button class="btn btn-primary btn-block" type="submit">Generate</button>
+  <p class="small muted" style="margin-top:.6rem">{% if ai_is_real %}Needs a talking-avatar model configured and paid credits.{% else %}DEMO mode: a still portrait with a placeholder tone. Not a real talking avatar.{% endif %}</p>
+</form>
+<div>{% include "partials/genbox.html" %}</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+document.addEventListener("DOMContentLoaded", function () {
+  Vasu.collectors.avatar = function (form) {
+    var d = Vasu.collect(form);
+    if (!d.asset_id) { Vasu.toast("Please upload a portrait first.", "error"); return null; }
+    return d;
+  };
+});</script>{% endblock %}

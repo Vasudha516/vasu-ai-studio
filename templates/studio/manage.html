@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Admin overview · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Admin overview</h1><p><a href="/admin/">Open full Django admin</a></p></div>
+<div class="grid stats">
+  <div class="card stat"><b>{{ users }}</b><span class="muted small">Users</span></div>
+  <div class="card stat"><b>{{ assets }}</b><span class="muted small">Files</span></div>
+  <div class="card stat"><b>{{ stored_mb }} MB</b><span class="muted small">Stored</span></div>
+  <div class="card stat"><b>{{ disk_free_gb }} GB</b><span class="muted small">Disk free of {{ disk_total_gb }}</span></div>
+</div>
+<h2 style="margin-top:1.4rem">Jobs</h2>
+<div class="row">{% for s, n in jobs.items %}<span class="chip">{{ s }}: {{ n }}</span>{% empty %}<span class="muted">No jobs yet</span>{% endfor %}</div>
+<h2 style="margin-top:1.4rem">Recent failures</h2>
+<div class="card"><table class="t">{% for j in failed %}<tr><td>{{ j.created_at|date:"d M H:i" }}</td><td>{{ j.user }}</td><td>{{ j.get_kind_display }}</td><td class="small">{{ j.message }}</td></tr>{% empty %}<tr><td class="muted">None</td></tr>{% endfor %}</table></div>
+<h2 style="margin-top:1.4rem">Top storage users</h2>
+<div class="card"><table class="t">{% for t in top %}<tr><td>{{ t.user__username }}</td><td>{{ t.n }} files</td><td>{{ t.total|filesizeformat }}</td></tr>{% endfor %}</table></div>
+<h2 style="margin-top:1.4rem">Providers</h2>
+<div class="card"><table class="t">{% for c in caps %}<tr><td>{{ c.label }}</td><td class="small">{{ c.detail }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070f">
+  <title>{% block title %}VASU AI STUDIO{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+{% include "partials/icons.html" %}
+<div class="mode-banner {% if ai_is_real %}real{% else %}demo{% endif %}">
+  {% if ai_is_real %}REAL AI MODE - real providers are used and may charge the site owner per generation.
+  {% else %}DEMO MODE - videos and voices are simulated and clearly marked DEMO. No real AI video is generated.{% endif %}
+</div>
+{% if user.is_authenticated %}
+<div class="shell has-sidebar">
+  <div class="scrim"></div>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/logo.svg' %}" alt="VASU AI STUDIO"></a>
+    <nav class="nav">
+      {% for item in nav_items %}
+        <a href="{% url item.url %}" class="{% if request.resolver_match.url_name == item.url %}active{% endif %}"><svg class="icon"><use href="#i-{{ item.icon }}"/></svg>{{ item.label }}</a>
+      {% endfor %}
+      {% if user.is_staff %}<a href="{% url 'manage_overview' %}"><svg class="icon"><use href="#i-gear"/></svg>Admin overview</a>{% endif %}
+    </nav>
+  </aside>
+  <header class="topbar">
+    <button class="menu-btn" aria-label="Open menu" type="button"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/logo.svg' %}" alt="VASU AI STUDIO"></a>
+    <span class="spacer"></span>
+    <span class="muted small">{{ user.first_name|default:user.username }}</span>
+    <form method="post" action="{% url 'logout' %}" style="margin:0">{% csrf_token %}<button class="btn btn-sm" type="submit">Log out</button></form>
+  </header>
+  <main class="main">
+    {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% for a in announcements %}<div class="notice"><strong>{{ a.title }}</strong> - {{ a.message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/logo.svg' %}" alt="VASU AI STUDIO"></a>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="{% url 'login' %}">Log in</a>
+  <a class="btn btn-sm btn-primary" href="{% url 'signup' %}">Sign up</a>
+</header>
+<main class="public-wrap">
+  {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block public %}{% endblock %}
+</main>
+<footer class="footer">VASU AI STUDIO is an independent platform and is not affiliated with or endorsed by Life Insurance Corporation of India (LIC).</footer>
+{% endif %}
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

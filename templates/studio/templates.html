@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Templates · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Templates</h1></div>
+<form method="get" class="row" style="margin-bottom:1rem"><input type="search" name="q" value="{{ q }}" placeholder="Search templates" style="max-width:320px"><button class="btn" type="submit">Search</button></form>
+<div class="tabs"><a class="chip {% if not active %}active{% endif %}" href="?">All</a>{% for c in categories %}<a class="chip {% if active == c.slug %}active{% endif %}" href="?category={{ c.slug }}">{{ c.name }}</a>{% endfor %}</div>
+<div class="grid g3">{% for t in templates %}
+  <div class="card hover"><span class="badge">{{ t.category.name|default:"General" }}</span><h3 style="margin-top:.5rem">{{ t.title }}</h3><p class="muted small">{{ t.prompt|truncatechars:110 }}</p>
+  <a class="btn btn-sm btn-primary" href="{% url 'photo_to_video' %}?template={{ t.pk }}">Use template</a></div>
+{% empty %}<p class="muted">No templates found.</p>{% endfor %}</div>
+{% endblock %}

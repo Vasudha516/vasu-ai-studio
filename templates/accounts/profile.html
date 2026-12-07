@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Profile · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Your profile</h1><p>{{ user.username }} · {{ user.email }}</p></div>
+<div class="card" style="max-width:560px">
+  <form method="post">{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-primary" type="submit">Save profile</button>
+    <a class="btn" href="{% url 'password_change' %}">Change password</a>
+  </form>
+</div>
+{% endblock %}

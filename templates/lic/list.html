@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}LIC Business Studio · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>LIC Business Studio</h1><p>Professional Telugu / English awareness and promotional videos for insurance agents.</p></div>
+<div class="notice warn">VASU AI STUDIO is an independent tool, <strong>not affiliated with LIC</strong>. Use only approved material and logos you are authorised to use. Never publish a script without checking every claim.</div>
+<div class="two-col">
+<form class="card" method="post">{% csrf_token %}
+  <h2>New video project</h2>
+  <div class="field"><label>Project name</label><input type="text" name="title" maxlength="140" placeholder="Family protection awareness"></div>
+  <div class="field"><label>Category</label><select name="category">{% for v, l in categories %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+  <div class="row"><div class="field" style="flex:1"><label>Language</label><select name="language"><option value="te">Telugu</option><option value="en">English</option></select></div>
+  <div class="field" style="flex:1"><label>Shape</label><select name="aspect"><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select></div></div>
+  <div class="field"><label>Length</label><select name="duration_seconds">{% for v, l in lengths %}<option value="{{ v }}" {% if v == 60 %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <button class="btn btn-primary btn-block" type="submit">Create project</button>
+</form>
+<div><h2>Your projects</h2>
+{% for p in projects %}<div class="card" style="margin-bottom:.8rem"><div class="row" style="justify-content:space-between"><div><strong>{{ p.title }}</strong><br><span class="small muted">{{ p.get_category_display }} · {{ p.get_language_display }} · {{ p.aspect }}</span></div>
+  <div class="row"><a class="btn btn-sm btn-primary" href="{{ p.get_absolute_url }}">Open</a>
+  <form method="post" action="{% url 'lic_delete' p.pk %}" onsubmit="return confirm('Delete this project?')" style="margin:0">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">Delete</button></form></div></div></div>
+{% empty %}<p class="muted">No projects yet.</p>{% endfor %}</div>
+</div>
+{% endblock %}

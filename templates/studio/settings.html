@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Settings · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Settings</h1><p>What is connected on this site. Keys are never shown here.</p></div>
+<div class="card"><table class="t"><tr><th>Feature</th><th>Status</th><th>Details</th></tr>
+{% for c in caps %}<tr><td>{{ c.label }}</td><td><span class="badge {% if c.ok %}ok{% else %}demo{% endif %}">{% if c.ok %}Ready{% else %}Not real yet{% endif %}</span></td><td class="small">{{ c.detail }}</td></tr>{% endfor %}</table></div>
+<div class="grid g2" style="margin-top:1rem">
+  <div class="card"><h3>Limits</h3><p class="small muted">{{ daily_limit }} generations per day · images up to {{ max_image }} MB · audio up to {{ max_audio }} MB.</p></div>
+  <div class="card"><h3>Costs</h3><p class="small muted">Real video generation is paid per video by the site owner. Nothing here is unlimited. No provider can guarantee the same face in every scene.</p></div>
+</div>
+<p style="margin-top:1rem"><a class="btn" href="{% url 'profile' %}">Edit profile</a></p>
+{% endblock %}

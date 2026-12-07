@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My Creations · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>My Creations</h1><p>Only you can see these files.</p></div>
+<div class="tabs">
+  <a class="chip {% if tab == 'videos' %}active{% endif %}" href="?tab=videos">Videos</a><a class="chip {% if tab == 'images' %}active{% endif %}" href="?tab=images">Images</a>
+  <a class="chip {% if tab == 'scripts' %}active{% endif %}" href="?tab=scripts">Scripts</a><a class="chip {% if tab == 'audio' %}active{% endif %}" href="?tab=audio">Audio</a></div>
+<div class="grid g3">{% for a in assets %}
+  <div class="card asset" data-asset>
+    {% if a.kind == "video" %}<div class="player"><video src="{{ a.url }}" controls playsinline preload="metadata"></video></div>
+    {% elif a.kind == "image" or a.kind == "logo" %}<div class="thumb"><img src="{{ a.url }}" alt=""></div>
+    {% elif a.kind == "script" %}<pre class="small muted" style="white-space:pre-wrap;max-height:160px;overflow:auto">{{ a.text|truncatechars:400 }}</pre>
+    {% else %}<audio src="{{ a.url }}" controls style="width:100%"></audio>{% endif %}
+    <p style="margin:.6rem 0 .2rem">{{ a.title|default:a.kind|truncatechars:40 }} {% if a.is_demo %}<span class="badge demo">DEMO</span>{% endif %}</p>
+    <p class="small muted">{{ a.created_at|date:"d M Y, H:i" }} · {{ a.size|filesizeformat }}</p>
+    <div class="row"><a class="btn btn-sm" href="{{ a.download_url }}">Download</a><button class="btn btn-sm btn-danger" type="button" data-delete-asset="{{ a.pk }}">Delete</button></div>
+  </div>{% empty %}<p class="muted">Nothing here yet.</p>{% endfor %}</div>
+<h2 style="margin-top:1.8rem">Recent generation status</h2>
+<div class="card"><table class="t"><tr><th>When</th><th>Type</th><th>Status</th><th>Details</th></tr>
+{% for j in jobs %}<tr><td>{{ j.created_at|date:"d M H:i" }}</td><td>{{ j.get_kind_display }}</td>
+<td><span class="badge {% if j.status == 'succeeded' %}ok{% elif j.status == 'failed' %}bad{% endif %}">{{ j.get_status_display }}</span> {% if j.is_demo %}<span class="badge demo">DEMO</span>{% endif %}</td><td class="small">{{ j.message }}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">No jobs yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

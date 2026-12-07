@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Trending Videos · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Trending Videos</h1><p>Style templates curated by our team{% if latest %} (last updated {{ latest.updated_at|date:"d M Y" }}){% endif %}.</p></div>
+<div class="notice warn">These are hand-curated styles, <strong>not live trend data</strong>. Admins update them from time to time.</div>
+{% for c in categories %}
+<h2 style="margin-top:1.4rem">{{ c.icon }} {{ c.name }}</h2>
+<div class="grid g3">
+  {% for t in c.templates.all %}{% if t.is_active %}
+  <div class="card hover"><h3>{{ t.title }}</h3><p class="muted small">{{ t.description }}</p>
+    <a class="btn btn-sm btn-primary" href="{% url 'photo_to_video' %}?template={{ t.pk }}">Use with my photo</a></div>
+  {% endif %}{% endfor %}
+</div>
+{% empty %}<p class="muted">No categories yet. An admin can add them in the admin panel.</p>{% endfor %}
+{% endblock %}

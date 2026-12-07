@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}AI Image Generator · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>AI Image Generator</h1><p>Create images, download them or use them as video references.</p></div>
+<div class="two-col">
+<form class="card" data-job-endpoint="/api/jobs/image/">
+  <div class="field"><label>Describe the image</label><textarea name="prompt" maxlength="600" required></textarea></div>
+  <div class="field"><label>Style</label><select name="style"><option value="">None</option>{% for s in styles %}<option value="{{ s }}">{{ s|title }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Shape</label><select name="aspect"><option value="1:1">Square</option><option value="9:16">Vertical</option><option value="16:9">Landscape</option></select></div>
+  <button class="btn btn-primary btn-block" type="submit">Generate image</button>
+  <p class="small muted" style="margin-top:.6rem">{% if ai_is_real %}Uses the configured image provider (the free one is rate-limited).{% else %}DEMO mode: placeholder images only.{% endif %}</p>
+</form>
+<div>{% include "partials/genbox.html" %}</div>
+</div>
+{% endblock %}

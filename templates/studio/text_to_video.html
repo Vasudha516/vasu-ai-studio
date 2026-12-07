@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Text to Video · VASU AI STUDIO{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Text to Video</h1><p>Describe a scene and generate a short clip.</p></div>
+<div class="two-col">
+<form class="card" data-job-endpoint="/api/jobs/text-video/">
+  <div class="field"><label>Style (optional)</label><select data-fill-prompt><option value="">Choose a style…</option>
+    {% for t in templates %}<option data-prompt="{{ t.prompt }}" data-aspect="{{ t.default_aspect }}">{{ t.title }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Describe your video</label><textarea name="prompt" maxlength="800" required placeholder="A peaceful sunrise over green fields, slow camera movement"></textarea></div>
+  <div class="field"><label>Shape</label><select name="aspect"><option value="9:16">9:16 Vertical</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option></select></div>
+  <button class="btn btn-primary btn-block" type="submit">Generate video</button>
+  <p class="small muted" style="margin-top:.6rem">{% if ai_is_real %}Real providers charge per video.{% else %}DEMO mode: a simulated text card clip, not AI video.{% endif %}</p>
+</form>
+<div>{% include "partials/genbox.html" %}</div>
+</div>
+{% endblock %}
